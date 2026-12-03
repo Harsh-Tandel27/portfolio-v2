@@ -10,8 +10,8 @@ import styles from "./Nav.module.css";
 const SECTIONS = [
   ["top", "Home"],
   ["work", "Work"],
-  ["hackathons", "Wins"],
   ["about", "About"],
+  ["hackathons", "Wins"],
   ["contact", "Contact"],
 ] as const;
 type Id = (typeof SECTIONS)[number][0];

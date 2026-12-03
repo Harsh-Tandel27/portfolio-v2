@@ -19,8 +19,8 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Work />
-        <Hackathons />
         <About />
+        <Hackathons />
         <Contact />
       </main>
       <ProjectModal />
