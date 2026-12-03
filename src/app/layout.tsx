@@ -21,6 +21,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <body>
+        {/* Without JavaScript the intro loader would never lift. */}
+        <noscript>
+          <style>{`[role="status"][aria-label="Loading"]{display:none!important}`}</style>
+        </noscript>
         <UIProvider>{children}</UIProvider>
       </body>
     </html>

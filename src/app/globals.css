@@ -27,6 +27,12 @@
 html {
   -webkit-text-size-adjust: 100%;
 }
+/* Held while the intro loader covers the page. */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;

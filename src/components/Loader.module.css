@@ -1,0 +1,141 @@
+/* Ink curtain over the paper page. Sits under the grain so it keeps the same texture. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 8990;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3.4vw, 40px) clamp(18px, 4vw, 48px);
+  background: #111;
+  color: #f5f4f1;
+  will-change: transform;
+}
+
+.top,
+.foot {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.top {
+  align-items: flex-start;
+}
+
+.meta {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 244, 241, 0.55);
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  pointer-events: none;
+}
+.star {
+  color: #f5f4f1;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(40px, 6.4vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+/* Lead and mask share padding so both words sit on one baseline and italic ascenders are not clipped. */
+.lead,
+.mask {
+  padding: 0.1em 0.06em 0.16em;
+}
+.lead {
+  color: rgba(245, 244, 241, 0.4);
+}
+/* Words stack in one slot and slide through a clipped window. */
+.mask {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  text-align: left;
+}
+.word {
+  grid-area: 1 / 1;
+  display: inline-block;
+  transform: translateY(135%);
+}
+
+.count {
+  display: inline-flex;
+  align-items: flex-start;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(72px, 13vw, 200px);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.count small {
+  font-size: 0.28em;
+  margin: 0.12em 0 0 0.08em;
+  color: rgba(245, 244, 241, 0.5);
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(245, 244, 241, 0.1);
+}
+.bar {
+  display: block;
+  height: 100%;
+  background: #f5f4f1;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Rounded lip below the curtain: grows while the curtain lifts, so the edge reads as fabric, not a hard line. */
+.edge {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  /* 1px overlap hides the subpixel seam against the curtain. */
+  top: calc(100% - 1px);
+  height: 22vh;
+  background: #111;
+  border-radius: 0 0 50% 50%;
+  transform: scaleY(0);
+  transform-origin: top;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .top .meta:last-child,
+  .foot .meta {
+    display: none;
+  }
+  .foot {
+    justify-content: flex-end;
+  }
+  .line {
+    flex-direction: column;
+    gap: 0;
+  }
+  .mask {
+    text-align: center;
+  }
+}

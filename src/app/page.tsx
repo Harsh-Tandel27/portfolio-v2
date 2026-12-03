@@ -8,6 +8,7 @@ import About from "@/components/About";
 import Contact from "@/components/Contact";
 import ProjectModal from "@/components/ProjectModal";
 import ResumeModal from "@/components/ResumeModal";
+import Loader from "@/components/Loader";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       </main>
       <ProjectModal />
       <ResumeModal />
+      <Loader />
       <div className="grain" aria-hidden />
     </>
   );

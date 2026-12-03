@@ -10,6 +10,7 @@ import { useUI } from "@/context/UIContext";
 import PhotoViewer from "./PhotoViewer";
 import { scrollToId } from "./SmoothScroll";
 import Star from "./Star";
+import { onLoaderDone } from "./Loader";
 import SocialIcon from "./SocialIcon";
 import styles from "./Hero.module.css";
 
@@ -56,16 +57,22 @@ export default function Hero() {
   const [viewing, setViewing] = useState<Hackathon | null>(null);
 
   useEffect(() => {
+    let off = () => {};
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.1 });
+      // Built paused so elements start hidden; plays as the intro loader lifts.
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" }, paused: true });
       tl.from(`.${styles.word}`, { yPercent: 115, duration: 1.3, stagger: 0.07 })
         .from(`.${styles.sub}, .${styles.ctas}`, { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.35)
         .from(`.${styles.stage}`, { y: 80, opacity: 0, scale: 0.94, duration: 1.6, transformOrigin: "50% 100%" }, 0.3)
         .from(`.${styles.card}`, { y: 40, opacity: 0, duration: 1.2, stagger: 0.12 }, 0.7)
         .from(`.${styles.corner}, .${styles.badge}`, { opacity: 0, y: 16, duration: 1, stagger: 0.08 }, 0.9)
         .from(`.${styles.link}`, { strokeDashoffset: 1, duration: 1.6, ease: "power2.inOut" }, 0.9);
+      off = onLoaderDone(() => tl.play());
     }, root);
-    return () => ctx.revert();
+    return () => {
+      off();
+      ctx.revert();
+    };
   }, []);
 
   // Orbit: slow auto-spin, plus drag / swipe / horizontal trackpad scroll with momentum.
