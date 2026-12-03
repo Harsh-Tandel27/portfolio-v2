@@ -1,0 +1,137 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: grid;
+  place-items: center;
+  padding: 84px 16px 20px;
+  background: rgba(17, 17, 17, 0);
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  transition:
+    background 0.35s,
+    backdrop-filter 0.35s;
+}
+.open {
+  background: rgba(17, 17, 17, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.window {
+  width: min(780px, 100%);
+  max-height: min(86svh, 1000px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(30px) scale(0.97);
+  transition:
+    opacity 0.35s,
+    transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.open .window {
+  opacity: 1;
+  transform: none;
+}
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 12px 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+}
+.title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+}
+.title small {
+  font-family: var(--font-sans), sans-serif;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--muted);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #111;
+  align-self: center;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ghost {
+  background: #fff;
+  color: #111;
+  border: 1px solid var(--line);
+}
+.close {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+  background: var(--bg-2);
+}
+.paper {
+  max-width: 720px;
+  margin: 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+.paper img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 560px) {
+  .overlay {
+    padding: 76px 8px 10px;
+  }
+  .bar {
+    padding: 10px 10px 10px 14px;
+  }
+  .title small,
+  .ghost {
+    display: none;
+  }
+  .body {
+    padding: 8px;
+  }
+}

@@ -1,0 +1,219 @@
+/* ---------- Scroll progress (a ruler across the top) ---------- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 600;
+  height: 16px;
+  pointer-events: none;
+  background: rgba(245, 244, 241, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.ticks {
+  position: absolute;
+  inset: 0;
+  /* minor tick every 1%, major tick every 10% */
+  background:
+    repeating-linear-gradient(90deg, rgba(17, 17, 17, 0.55) 0 1px, transparent 1px 10%) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, rgba(17, 17, 17, 0.22) 0 1px, transparent 1px 1%) 0 0 / 100% 45% no-repeat;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: #111;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+}
+.percent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  transform: translateX(-100%);
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  white-space: nowrap;
+}
+.outside {
+  transform: none;
+  color: #111;
+}
+
+/* ---------- Island ---------- */
+.island {
+  position: fixed;
+  top: 26px;
+  left: 50%;
+  z-index: 550;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 50px;
+  padding: 5px;
+  border-radius: 999px;
+  /* Frosted glass: the page shows through, blurred. */
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(22px) saturate(1.7);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #111;
+  box-shadow:
+    0 14px 36px rgba(20, 18, 16, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(17, 17, 17, 0.04);
+  max-width: calc(100vw - 24px);
+  transition:
+    padding 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    gap 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.current {
+  display: inline-block;
+  min-width: 2ch;
+}
+.links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  max-width: 460px;
+  opacity: 1;
+  transition:
+    max-width 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0.3s;
+}
+.links button {
+  position: relative;
+  z-index: 1;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: rgba(17, 17, 17, 0.58);
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.links button:hover,
+.links .on {
+  color: #111;
+}
+.pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 8px rgba(20, 18, 16, 0.1);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    width 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 140px;
+  transition:
+    max-width 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    padding 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0.3s;
+}
+
+.resume {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 120px;
+  transition:
+    max-width 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    padding 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0.3s,
+    background 0.25s;
+}
+.resume:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* Compact: only the mark + current section, like a resting island. */
+.compact {
+  gap: 0;
+}
+.compact .links {
+  max-width: 0;
+  opacity: 0;
+}
+.compact .cta,
+.compact .resume {
+  max-width: 0;
+  padding: 0;
+  border-width: 0;
+  opacity: 0;
+}
+
+/* Phones: island stays at the top; links scroll sideways if needed. */
+@media (max-width: 640px) {
+  .island {
+    top: 24px;
+    height: 48px;
+  }
+  .links {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .links::-webkit-scrollbar {
+    display: none;
+  }
+  .links button {
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .expanded .mark .current {
+    display: none;
+  }
+  .expanded .mark {
+    padding: 0 10px;
+  }
+  .cta,
+  .resume {
+    display: none;
+  }
+}

@@ -1,0 +1,126 @@
+.contact {
+  padding-top: clamp(100px, 14vw, 180px);
+  background:
+    radial-gradient(50% 50% at 50% 40%, #fff, transparent 70%),
+    var(--bg);
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.big {
+  margin: 22px 0 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(64px, 11vw, 160px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.inner p {
+  margin: 22px 0 0;
+  max-width: 460px;
+  font-size: 17px;
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  gap: 12px;
+  margin-top: 34px;
+}
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.3s;
+}
+.profile:hover {
+  transform: translateY(-3px);
+  background: #111;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.profileIcon {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #111;
+  color: #fff;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.profile:hover .profileIcon {
+  background: #fff;
+  color: #111;
+}
+.profile b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.profile small {
+  font-size: 12px;
+  opacity: 0.6;
+}
+.profileArrow {
+  margin-left: auto;
+  font-size: 16px;
+}
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 30px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.socials a:hover {
+  color: var(--fg);
+}
+@media (max-width: 560px) {
+  .profiles {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 320px;
+  }
+}
+.footer {
+  margin-top: clamp(80px, 10vw, 140px);
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer :global(.container) {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.footer button:hover {
+  color: var(--fg);
+}
