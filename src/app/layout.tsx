@@ -8,9 +8,21 @@ const serif = Instrument_Serif({ weight: "400", style: ["normal", "italic"], sub
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
+const title = `${site.firstName} ${site.lastName} | ${site.role}`;
+
 export const metadata: Metadata = {
-  title: `${site.firstName} ${site.lastName} | ${site.role}`,
+  metadataBase: new URL("https://harshtandel.is-a.dev"),
+  title,
   description: site.intro,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title,
+    description: site.intro,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: title }],
+  },
+  twitter: { card: "summary_large_image", title, description: site.intro, images: ["/og.jpg"] },
 };
 
 export const viewport: Viewport = {
